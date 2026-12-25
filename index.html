@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Compra · Oferta</title>
+<style>
+:root{
+  --bg:#0d0e1e;
+  --card:#1b1d32;
+  --card-inner:#171830;
+  --input:#101124;
+  --border:#292a48;
+  --border-soft:rgba(255,255,255,.06);
+  --text:#f3f3fa;
+  --muted:#8f91ad;
+  --muted-2:#6e708c;
+  --purple:#5b56e0;
+  --green:#32b883;
+  --timer:#4cd07f;
+  --red:#e85d75;
+  --gold:#f5b52e;
+  --disabled:#2b2c47;
+  --radius:18px;
+  font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;justify-content:center;
+}
+.stage{
+  width:100%;max-width:480px;min-height:100vh;
+  display:flex;flex-direction:column;position:relative;
+}
+.screen{display:none;flex:1;flex-direction:column;padding:14px 12px 120px}
+.screen.active{display:flex}
+#screen-offer{padding:14px 12px 18px}
+
+/* Header */
+.appbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:8px 2px 18px;
+}
+.appbar-back{
+  background:#1c1d36;border:1px solid var(--border);color:var(--text);
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+}
+.appbar-center{display:flex;flex-direction:column;align-items:center;flex:1;gap:4px}
+.offer-head-center{
+  display:flex;align-items:center;gap:10px;flex:1;justify-content:center;
+}
+.offer-head-info{
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+}
+.offer-head-info .top-amount{
+  display:flex;align-items:baseline;gap:6px;
+  font-size:20px;font-weight:800;letter-spacing:-.2px;
+}
+.offer-head-info .top-amount .unit{
+  color:var(--muted);font-weight:500;font-size:18px;
+}
+.offer-head-info .top-sub{
+  display:flex;align-items:center;gap:5px;
+  font-size:15px;color:var(--muted);font-weight:500;
+}
+.offer-head-info .top-sub b{color:#f2647a;font-weight:700}
+.top-amount{
+  display:flex;align-items:center;gap:8px;
+  font-size:21px;font-weight:800;letter-spacing:-.3px;
+}
+.top-amount .unit{color:var(--muted);font-weight:500;font-size:18px}
+.top-sub{
+  display:flex;align-items:center;gap:5px;
+  font-size:16px;color:var(--red);font-weight:700;
+}
+.top-sub .dot{opacity:.8}
+.top-sub .timer-wrap{
+  display:inline-flex;align-items:center;gap:4px;
+  color:var(--timer);font-weight:700;font-variant-numeric:tabular-nums;
+  transition:color .2s;
+}
+.top-sub .timer-wrap.expired{color:var(--red)}
+.top-action{
+  width:44px;height:44px;background:transparent;border:none;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;
+}
+
+/* Coin icon */
+.coin-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.coin-usdt{
+  width:42px;height:42px;border-radius:50%;background:var(--green);
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.coin-usdt svg{width:25px;height:25px}
+.coin-badge{
+  position:absolute;right:-3px;bottom:-2px;width:17px;height:17px;border-radius:50%;
+  background:#e03e57;border:2px solid var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.coin-badge svg{width:9px;height:9px}
+
+.coin-ic-sm{
+  width:22px;height:22px;border-radius:50%;background:var(--green);
+  display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;vertical-align:middle;
+}
+.coin-ic-sm svg{width:14px;height:14px}
+
+/* Cards generales */
+.card{
+  background:var(--card);border-radius:var(--radius);padding:18px 18px;
+  margin-bottom:12px;border:1px solid rgba(255,255,255,.06);
+}
+
+/* Términos del anunciante */
+.terms-head{
+  display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;
+  font-weight:700;letter-spacing:.4px;margin-bottom:9px;
+}
+.terms-text{font-size:16px;font-weight:700;color:#fff}
+
+/* Tarjeta resumen Oferta */
+.offer-summary-card{
+  background:var(--card);
+  border-radius:18px;
+  padding:14px 18px;
+  margin-bottom:14px;
+  border:1px solid rgba(255,255,255,.06);
+}
+.offer-summary-card .summary-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:11px 0;
+}
+.offer-summary-card .summary-row .lbl{
+  color:var(--muted);
+  font-size:16.5px;
+  font-weight:500;
+}
+.offer-summary-card .summary-row .val{
+  color:#fff;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+.offer-summary-card .summary-row .val .num-envias{
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+}
+.offer-summary-card .summary-row .val .cur-envias{
+  color:var(--muted);
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:-.1px;
+}
+
+/* Tarjeta Vendedor Oferta */
+.seller-offer-card{
+  background:var(--card);
+  border-radius:18px;
+  padding:16px 18px;
+  margin-bottom:14px;
+  border:1px solid rgba(255,255,255,.06);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.seller-offer-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-width:0;
+}
+.seller-offer-card .avatar{
+  width:56px;height:56px;border-radius:50%;overflow:hidden;position:relative;
+  background:#5c6382;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.seller-offer-card .avatar::after{display:none}
+.seller-offer-card .avatar svg{width:30px;height:30px;color:#fff}
+.seller-offer-card .avatar img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.seller-offer-info{flex:1;min-width:0}
+.seller-offer-info .seller-top{
+  display:flex;align-items:center;gap:6px;
+  font-size:18px;font-weight:800;margin-bottom:6px;color:#fff;
+}
+.seller-offer-info .seller-stats{
+  display:flex;align-items:center;gap:12px;
+  font-size:14.5px;color:#9b9db8;font-weight:500;
+}
+.seller-offer-info .seller-stats span{
+  display:inline-flex;align-items:center;gap:5px;
+}
+.star-outline{color:#f5a623;width:16px;height:16px;flex-shrink:0}
+.check-green{color:#32b883;width:16px;height:16px;flex-shrink:0}
+.handshake-blue{color:#6b6ff2;width:16px;height:16px;flex-shrink:0}
+.flag-btn{
+  background:transparent;border:none;color:#8f91ad;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+}
+.flag-btn svg{width:20px;height:20px}
+
+/* Nuevos iconos junto al nombre (Sello azul + Corona dorada) */
+.badge-verified{
+  width:19px;height:19px;flex-shrink:0;display:inline-block;
+}
+.badge-crown{
+  width:20px;height:20px;flex-shrink:0;display:inline-block;
+}
+
+/* Botón Aplicar inferior (Oferta) */
+.apply-bottom{
+  margin-top:auto;
+  padding:12px 2px 10px;
+}
+.btn-apply-main{
+  width:100%;
+  height:58px;
+  border-radius:14px;
+  background:#625bff;
+  border:none;
+  color:#fff;
+  font-size:17px;
+  font-weight:800;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(98,91,255,.35);
+  transition:transform .08s;
+}
+.btn-apply-main:active{transform:scale(.985)}
+.btn-apply-main svg{width:22px;height:22px}
+
+/* Seller (genérico pantalla 2) */
+.seller{display:flex;align-items:center;gap:14px}
+.avatar{
+  width:54px;height:54px;border-radius:50%;background:#5c6382;
+  display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;
+}
+.avatar svg{width:30px;height:30px;color:#fff}
+.seller-info{flex:1;min-width:0}
+.seller-top{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:800;margin-bottom:4px}
+.seller-stats{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--muted);font-weight:600}
+.seller-stats .star{color:var(--gold)}
+.seller-stats .rating{color:var(--gold)}
+.seller-stats span{display:inline-flex;align-items:center;gap:4px}
+
+/* ===== MODAL TIEMPO LÍMITE 60 MINUTOS ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(5,5,14,.78);display:none;
+  align-items:center;justify-content:center;padding:16px;z-index:100;
+  backdrop-filter:blur(3px);
+}
+.modal.open{display:flex}
+.modal-card{
+  background:#191a33;
+  border:1px solid #2c2e4d;
+  border-radius:22px;
+  padding:22px 20px 18px;
+  width:100%;
+  max-width:420px;
+  max-height:92vh;
+  overflow-y:auto;
+}
+.modal-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+.modal-head-left{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.modal-clock{
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(245, 158, 11, 0.14);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.modal-clock svg{width:26px;height:26px;color:#ff8a3d}
+.modal-title{
+  font-size:20px;
+  font-weight:800;
+  line-height:1.25;
+  color:#fff;
+  letter-spacing:-.2px;
+}
+.modal-close{
+  background:transparent;border:none;color:var(--muted);
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;border-radius:8px;
+}
+.modal-close:active{background:rgba(255,255,255,.06)}
+
+.modal-alert{
+  background:rgba(245, 158, 11, 0.09);
+  border:1px solid rgba(245, 158, 11, 0.35);
+  border-radius:12px;
+  padding:16px 15px;
+  color:#f59e0b;
+  font-size:15.5px;
+  line-height:1.45;
+  font-weight:500;
+  margin-bottom:18px;
+}
+.modal-alert b{font-weight:800;color:#ffb020}
+
+.modal-list{
+  list-style:none;
+  margin:0 0 20px 0;
+  padding:0 0 0 4px;
+}
+.modal-list li{
+  position:relative;
+  padding-left:16px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.45;
+  margin-bottom:10px;
+}
+.modal-list li:last-child{margin-bottom:0}
+.modal-list li::before{
+  content:"•";
+  position:absolute;
+  left:0;
+  top:0;
+  color:var(--muted);
+  font-weight:700;
+}
+
+.modal-check-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  cursor:pointer;
+  margin-bottom:20px;
+  user-select:none;
+}
+.modal-check-box{
+  width:22px;height:22px;
+  border-radius:6px;
+  border:2px solid #6e708c;
+  background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  margin-top:2px;
+  transition:.15s;
+}
+.modal-check-box svg{
+  width:14px;height:14px;
+  opacity:0;
+  transition:.15s;
+}
+.modal-check-input{display:none}
+.modal-check-input:checked + .modal-check-box{
+  background:#635bff;
+  border-color:#635bff;
+}
+.modal-check-input:checked + .modal-check-box svg{
+  opacity:1;
+}
+.modal-check-text{
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.42;
+  font-weight:500;
+}
+
+.modal-footer{
+  display:flex;
+  gap:12px;
+  border-top:1px solid rgba(255,255,255,.06);
+  padding-top:16px;
+}
+.modal-btn-cancel{
+  flex:1;
+  height:50px;
+  border-radius:12px;
+  background:#1a1b34;
+  border:1px solid #323456;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+}
+.modal-btn-cancel:active{background:#222344}
+.modal-btn-apply{
+  flex:1;
+  height:50px;
+  border-radius:12px;
+  border:none;
+  background:#5b56e0;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  transition:.2s;
+}
+.modal-btn-apply:active:not(:disabled){transform:scale(.985)}
+.modal-btn-apply:disabled{
+  background:#3d3a86;
+  color:#9c9ac9;
+  cursor:not-allowed;
+}
+
+/* ===== PANTALLA DE TRADE (Capturas) ===== */
+.trade-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px 18px 22px;
+  margin-bottom:12px;
+}
+
+.timeout-box{
+  background:rgba(170, 42, 72, 0.22);
+  border:1px solid rgba(224, 68, 98, 0.35);
+  border-radius:12px;
+  padding:15px 14px;
+  text-align:center;
+  margin-bottom:18px;
+}
+.timeout-box.hidden{display:none}
+.timeout-title{
+  color:#f2647a;
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:6px;
+  letter-spacing:-.2px;
+}
+.timeout-desc{
+  color:#d97b90;
+  font-size:15.5px;
+  line-height:1.4;
+  font-weight:500;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:11px 0;
+}
+.summary-row .lbl{
+  color:var(--muted);
+  font-size:16.5px;
+  font-weight:500;
+}
+.summary-row .val{
+  color:#fff;
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+.summary-row .val .num-envias{
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+}
+.summary-row .val .cur-envias{
+  color:var(--muted);
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:-.1px;
+}
+.summary-divider{
+  height:1px;
+  background:var(--border-soft);
+  margin:8px 0 18px;
+}
+
+/* Pasos */
+.step-item{display:flex;gap:14px;position:relative}
+.step-rail{display:flex;flex-direction:column;align-items:center;width:32px;flex-shrink:0}
+.step-num{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid #37395c;
+  color:var(--muted);
+  font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:var(--card);z-index:1;
+}
+.step-item.active .step-num{
+  background:var(--purple);border-color:var(--purple);color:#fff;
+}
+.step-item.done .step-num{
+  background:var(--purple);border-color:var(--purple);color:#fff;
+}
+.step-line{
+  width:2px;flex:1;background:#2c2e4d;margin:4px 0;min-height:26px;
+}
+.step-body{flex:1;padding-bottom:22px;min-width:0}
+.step-item:last-child .step-body{padding-bottom:0}
+.step-title{font-size:17px;font-weight:800;margin-bottom:5px;color:#fff}
+.step-desc{font-size:15.5px;color:var(--muted);line-height:1.42;margin-bottom:10px}
+.step-desc b{color:#fff;font-weight:800}
+
+/* Input transferencia */
+.tx-label{
+  font-size:16px;
+  font-weight:800;
+  color:#fff;
+  margin:14px 0 8px;
+}
+.tx-input-wrap{
+  background:var(--input);
+  border:1px solid #2f3154;
+  border-radius:12px;
+  padding:0 16px;
+  height:54px;
+  display:flex;
+  align-items:center;
+  margin-bottom:10px;
+}
+.tx-input{
+  width:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:#fff;
+  font-size:17px;
+  font-family:inherit;
+}
+.tx-input::placeholder{color:var(--muted);font-weight:400}
+.helper-text{
+  font-size:14.5px;
+  color:var(--muted);
+  line-height:1.42;
+  margin-bottom:14px;
+}
+
+/* Caja Comprobantes */
+.comprobantes-box{
+  border:1px solid var(--border-soft);
+  background:rgba(255,255,255,0.01);
+  border-radius:14px;
+  padding:16px;
+  margin-top:12px;
+}
+.comprobantes-title{
+  font-size:17px;
+  font-weight:800;
+  color:#fff;
+  margin-bottom:6px;
+}
+.comprobantes-desc{
+  font-size:14.5px;
+  color:var(--muted);
+  line-height:1.42;
+  margin-bottom:14px;
+}
+.upload-btn{
+  width:100%;
+  background:transparent;
+  border:1.5px dashed #393b5e;
+  border-radius:12px;
+  padding:13px 12px;
+  color:#a5a7c4;
+  font-size:15.5px;
+  font-weight:500;
+  font-family:inherit;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  cursor:pointer;
+  transition:.15s;
+}
+.upload-btn:active{background:rgba(255,255,255,.04)}
+.upload-btn.has-file{
+  border-style:solid;
+  border-color:var(--green);
+  color:#fff;
+}
+.upload-btn svg{width:19px;height:19px;flex-shrink:0}
+
+/* Datos de Pago */
+.pay-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+  gap:8px;
+}
+.pay-header-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.4px;
+}
+.pay-header-left svg{width:18px;height:18px}
+.pay-updated{
+  color:var(--muted-2);
+  font-size:13.5px;
+  font-weight:500;
+  white-space:nowrap;
+}
+.pay-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.pay-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:16.5px;
+  font-weight:500;
+  flex-shrink:0;
+}
+.pay-left svg{width:20px;height:20px}
+.pay-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.pay-wallet{
+  font-size:17px;
+  font-weight:800;
+  color:#fff;
+  text-align:right;
+  line-height:1.32;
+  max-width:215px;
+  word-break:break-all;
+}
+.cp-btn{
+  background:transparent;border:none;color:var(--muted);cursor:pointer;
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border-radius:6px;flex-shrink:0;
+}
+.cp-btn:active{background:rgba(255,255,255,.08)}
+.cp-btn svg{width:19px;height:19px}
+.cp-btn.flash{color:var(--green)}
+
+/* Vendedor + botón flotante de Chat */
+.trade-seller{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;
+  border:1px solid var(--border);
+}
+.trade-seller .seller{gap:12px;flex:1}
+.trade-seller .avatar{width:46px;height:46px}
+.trade-seller .avatar svg{width:24px;height:24px}
+.chat-fab{
+  width:48px;height:48px;border-radius:14px;background:var(--purple);
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(91,86,224,.45);
+}
+.chat-fab svg{width:22px;height:22px}
+
+/* Bottom fixed bar */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,var(--bg) 70%,rgba(13,14,30,0));
+  padding:14px 12px 20px;display:flex;justify-content:center;z-index:50;
+}
+.bottom-bar-inner{
+  width:100%;max-width:456px;display:flex;gap:10px;align-items:center;
+}
+.btn-x{
+  width:56px;height:56px;border-radius:14px;background:#e03e57;
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(224,62,87,.35);
+}
+.btn-x svg{width:22px;height:22px}
+.btn-paid{
+  flex:1;height:56px;border-radius:14px;border:none;
+  background:var(--disabled);color:var(--muted-2);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  cursor:not-allowed;transition:.2s;
+}
+.btn-paid:not(:disabled){
+  background:var(--purple);color:#fff;cursor:pointer;
+  box-shadow:0 6px 20px rgba(91,86,224,.35);
+}
+.btn-paid svg{width:19px;height:19px}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:#25264a;border:1px solid var(--border);color:var(--text);
+  padding:11px 20px;border-radius:24px;font-size:13px;font-weight:600;
+  opacity:0;transition:.22s;pointer-events:none;z-index:200;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ================= PANTALLA 1: OFERTA ================= -->
+  <section class="screen active" id="screen-offer">
+    <div class="appbar">
+      <button class="appbar-back" aria-label="Atrás">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="offer-head-center">
+        <span class="coin-wrap">
+          <span class="coin-usdt">
+            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
+          </span>
+          <span class="coin-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </span>
+        </span>
+        <div class="offer-head-info">
+          <div class="top-amount">
+            <span class="v-pagas-head">100</span>
+            <span class="unit cur-de">USDT (BSC)</span>
+          </div>
+          <div class="top-sub">
+            <b>Compra</b> <span>• Abierta</span>
+          </div>
+        </div>
+      </div>
+      <button class="top-action" aria-label="Compartir">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          <path d="M14 4h6v6"/>
+          <path d="M20 4 11 13"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tarjeta resumen: Envías / Recibirás / Tasa -->
+    <div class="offer-summary-card">
+      <div class="summary-row">
+        <span class="lbl">Envías</span>
+        <span class="val">
+          <span class="num-envias v-pagas">100</span>
+          <span class="coin-ic-sm">
+            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
+          </span>
+          <span class="cur-envias cur-de">USDT (BSC)</span>
+        </span>
+      </div>
+      <div class="summary-row">
+        <span class="lbl">Recibirás</span>
+        <span class="val" id="v-monto">$100</span>
+      </div>
+      <div class="summary-row">
+        <span class="lbl">Tasa</span>
+        <span class="val" id="v-tasa">1</span>
+      </div>
+    </div>
+
+    <!-- Tarjeta Vendedor -->
+    <div class="seller-offer-card">
+      <div class="seller-offer-left">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&crop=faces" alt="Ronal" onerror="this.style.display='none'">
+        </div>
+        <div class="seller-offer-info">
+          <div class="seller-top">
+            <span class="v-seller">Ronal Naranjo</span>
+            <!-- Sello azul verificado -->
+            <svg class="badge-verified" viewBox="0 0 24 24" fill="none">
+              <path fill="#2398f5" d="M12 2c.5 0 1 .2 1.4.5.4-.1.8-.2 1.2-.2 1.2 0 2.3.6 3 1.5.9.1 1.8.5 2.4 1.2.6.6 1 1.5 1.1 2.4.9.7 1.5 1.8 1.5 3 0 .4-.1.8-.2 1.2.3.4.5.9.5 1.4 0 1.3-.7 2.5-1.7 3.2-.2 1.2-1 2.2-2 2.8-1 .5-2.1.6-3.2.4-.7.8-1.7 1.2-2.8 1.2s-2.1-.4-2.8-1.2c-1.1.2-2.2.1-3.2-.4-1-.6-1.8-1.6-2-2.8-1-.7-1.7-1.9-1.7-3.2 0-.5.2-1 .5-1.4-.1-.4-.2-.8-.2-1.2 0-1.2.6-2.3 1.5-3 .1-.9.5-1.8 1.2-2.4.6-.7 1.5-1.1 2.4-1.2.7-.9 1.8-1.5 3-1.5.4 0 .8.1 1.2.2.4-.3.9-.5 1.4-.5z"/>
+              <path d="m8.3 12.2 2.5 2.5 4.9-5.2" stroke="#0f213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <!-- Corona dorada -->
+            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/>
+              <path d="M5.5 20h13"/>
+            </svg>
+          </div>
+          <div class="seller-stats">
+            <span>
+              <svg class="star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              5.0 (1369)
+            </span>
+            <span>
+              <svg class="check-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="m8.5 12.5 2.5 2.5 4.5-5"/>
+              </svg>
+              46.9%
+            </span>
+            <span>
+              <svg class="handshake-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+                <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+                <path d="m21 3 1 11h-2"/>
+                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+                <path d="M3 4h8"/>
+              </svg>
+              1951
+            </span>
+          </div>
+        </div>
+      </div>
+      <button class="flag-btn" type="button" aria-label="Reportar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22V4"/>
+          <path d="M4 4h12l-2 4 2 4H4"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Términos del anunciante -->
+    <div class="card">
+      <div class="terms-head">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        TÉRMINOS DEL ANUNCIANTE
+      </div>
+      <div class="terms-text" id="v-terminos">Contactar al 55101089 cualquier duda</div>
+    </div>
+
+    <!-- Botón Aplicar inferior -->
+    <div class="apply-bottom">
+      <button class="btn-apply-main" id="btn-apply" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
+          <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
+          <path d="m21 3 1 11h-2"/>
+          <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
+          <path d="M3 4h8"/>
+        </svg>
+        Aplicar
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA 2: PAGO ================= -->
+  <section class="screen" id="screen-trade">
+    <div class="appbar">
+      <button class="appbar-back" id="btn-back-trade" aria-label="Atrás">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div class="appbar-center">
+        <div class="top-amount">
+          <span class="coin-wrap">
+            <span class="coin-usdt">
+              <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
+            </span>
+            <span class="coin-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </span>
+          <span class="v-pagas-head">100</span>
+          <span class="unit cur-de">USDT (BSC)</span>
+        </div>
+        <div class="top-sub">
+          <b>Compra</b>
+          <span class="dot">•</span>
+          <span class="timer-wrap" id="timer-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+            <span class="timer-top" id="trade-timer">59:40</span>
+          </span>
+        </div>
+      </div>
+      <button class="top-action" aria-label="Compartir">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          <path d="M14 4h6v6"/>
+          <path d="M20 4 11 13"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="trade-card">
+      <div class="timeout-box hidden" id="timeout-box">
+        <div class="timeout-title">Tiempo de pago agotado</div>
+        <div class="timeout-desc">La oferta se liberará automáticamente en unos minutos.</div>
+      </div>
+
+      <div class="summary-row">
+        <span class="lbl">Envías</span>
+        <span class="val">
+          <span class="num-envias v-pagas">100</span>
+          <span class="coin-ic-sm">
+            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
+          </span>
+          <span class="cur-envias cur-de">USDT (BSC)</span>
+        </span>
+      </div>
+      <div class="summary-row">
+        <span class="lbl">Recibirás</span>
+        <span class="val" id="v-recibiras">$100</span>
+      </div>
+      <div class="summary-row">
+        <span class="lbl">Tasa</span>
+        <span class="val" id="v-tasa2">1</span>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="step-item active" id="step1">
+        <div class="step-rail">
+          <div class="step-num">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Realiza el pago</div>
+          <div class="step-desc">
+            Envía <b><span class="v-pagas">100</span> <span class="cur-de">USDT (BSC)</span></b> a <b id="chat-handle">@ronalnaranjovazquez</b> con los datos de pago de la oferta.
+          </div>
+
+          <div class="tx-label">ID de la transferencia</div>
+          <div class="tx-input-wrap">
+            <input class="tx-input" id="tx-id" placeholder="ID de la transferencia">
+          </div>
+
+          <div class="helper-text">
+            Escribe el ID del pago o adjunta un comprobante para habilitar «He pagado».
+          </div>
+
+          <div class="comprobantes-box">
+            <div class="comprobantes-title">Comprobantes</div>
+            <div class="comprobantes-desc">
+              Si no tienes número de operación, con un comprobante basta para marcar el pago. Solo lo ven la otra parte y soporte.
+            </div>
+            <button class="upload-btn" id="btn-attach" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 5 14.9"/>
+                <path d="M12 12v9"/>
+                <path d="m8.5 15.5 3.5-3.5 3.5 3.5"/>
+              </svg>
+              <span id="attach-label">Adjuntar imagen o PDF (máx. 4 MB)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item" id="step2">
+        <div class="step-rail">
+          <div class="step-num">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Avisa que pagaste</div>
+          <div class="step-desc">Cuando la transferencia esté hecha, toca «He pagado».</div>
+        </div>
+      </div>
+
+      <div class="step-item" id="step3">
+        <div class="step-rail">
+          <div class="step-num">3</div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Liberación del saldo</div>
+          <div class="step-desc">
+            Cuando <b id="chat-handle-2">@ronalnaranjovazquez</b> reciba el pago, liberará <b id="v-liberar">$100</b> a tu saldo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pay-header">
+        <div class="pay-header-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M16 12h4M2 10h20"/>
+          </svg>
+          <span>DATOS DE PAGO</span>
+        </div>
+        <div class="pay-updated" id="pay-updated">Actualizado: 25 dic, 05:14</div>
+      </div>
+
+      <div class="pay-row">
+        <div class="pay-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+            <path d="M3 10h18"/>
+          </svg>
+          <span>Wallet</span>
+        </div>
+        <div class="pay-right">
+          <span class="pay-wallet" id="p-wallet">0xe801A98e48650610c8D6D75c9d0552233...</span>
+          <button class="cp-btn" data-field="wallet" type="button" aria-label="Copiar wallet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="8" width="12" height="12" rx="2"/>
+              <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="trade-seller">
+      <div class="seller">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="seller-info">
+          <div class="seller-top">
+            <span class="v-seller">Ronal Naranjo</span>
+            <svg class="badge-verified" viewBox="0 0 24 24" fill="none">
+              <path fill="#2398f5" d="M12 2c.5 0 1 .2 1.4.5.4-.1.8-.2 1.2-.2 1.2 0 2.3.6 3 1.5.9.1 1.8.5 2.4 1.2.6.6 1 1.5 1.1 2.4.9.7 1.5 1.8 1.5 3 0 .4-.1.8-.2 1.2.3.4.5.9.5 1.4 0 1.3-.7 2.5-1.7 3.2-.2 1.2-1 2.2-2 2.8-1 .5-2.1.6-3.2.4-.7.8-1.7 1.2-2.8 1.2s-2.1-.4-2.8-1.2c-1.1.2-2.2.1-3.2-.4-1-.6-1.8-1.6-2-2.8-1-.7-1.7-1.9-1.7-3.2 0-.5.2-1 .5-1.4-.1-.4-.2-.8-.2-1.2 0-1.2.6-2.3 1.5-3 .1-.9.5-1.8 1.2-2.4.6-.7 1.5-1.1 2.4-1.2.7-.9 1.8-1.5 3-1.5.4 0 .8.1 1.2.2.4-.3.9-.5 1.4-.5z"/>
+              <path d="m8.3 12.2 2.5 2.5 4.9-5.2" stroke="#0f213d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/>
+              <path d="M5.5 20h13"/>
+            </svg>
+          </div>
+          <div class="seller-stats">
+            <span class="rating"><span class="star">★</span> 5.0 (1369)</span>
+          </div>
+        </div>
+      </div>
+      <button class="chat-fab" id="btn-chat" type="button" aria-label="Abrir chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+    </div>
+  </section>
+</div>
+
+<!-- Barra inferior fija (solo pantalla de pago) -->
+<div class="bottom-bar" id="bottom-bar" style="display:none">
+  <div class="bottom-bar-inner">
+    <button class="btn-x" id="btn-abort" type="button" aria-label="Cancelar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="btn-paid" id="btn-paid" disabled type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="paid-label">He pagado</span>
+    </button>
+  </div>
+</div>
+
+<!-- ================= MODAL TIEMPO LÍMITE 60 MINUTOS ================= -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-clock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.5 1.5"/>
+            <path d="M5 3 2 6M22 6l-3-3"/>
+            <path d="M9 2h6"/>
+          </svg>
+        </div>
+        <div class="modal-title">Tiempo límite de 60<br>minutos</div>
+      </div>
+      <button class="modal-close" id="btn-modal-x" type="button" aria-label="Cerrar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-alert">
+      Al aplicar a esta oferta de venta, te comprometes a completar el pago en un plazo máximo de <b>60 minutos</b>. Si no realizas el pago o no te comunicas con el vendedor en ese tiempo, serás expulsado automáticamente de la oferta.
+    </div>
+
+    <ul class="modal-list">
+      <li>Realiza el pago lo antes posible después de aplicar.</li>
+      <li>Comunícate con el vendedor a través del chat.</li>
+      <li>Ingresa el ID de confirmación de tu pago.</li>
+      <li>Si no completas estos pasos, perderás tu lugar en la oferta.</li>
+    </ul>
+
+    <label class="modal-check-row" for="modal-check">
+      <input type="checkbox" class="modal-check-input" id="modal-check">
+      <span class="modal-check-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </span>
+      <span class="modal-check-text">
+        Entiendo que tengo 60 minutos para completar esta operación o seré expulsado de la oferta.
+      </span>
+    </label>
+
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" id="btn-cancel" type="button">Cancelar</button>
+      <button class="modal-btn-apply" id="btn-confirm" type="button" disabled>Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<input type="file" id="tx-file" accept="image/*,.pdf" hidden>
+
+<script>
+/* ====== CONFIGURACIÓN ====== */
+const CONFIG = {
+  montoAdquirir: 100,           // Recibirás / Monto ($100)
+  montoPagar: 100,              // Envías / Pagas (100 USDT (BSC))
+  monedas: { de: 'USDT (BSC)', a: 'USD' },
+  nombre: 'Ronal Naranjo',
+  chatUser: '@ronalnaranjovazquez',
+  terminos: 'Contactar al 55101089 cualquier duda',
+  pago: {
+    wallet: '0xe801A98e48650610c8D6D75c9d0552233'
+  }
+};
+/* ========================= */
+
+const state = {
+  tasa: CONFIG.montoPagar / CONFIG.montoAdquirir,
+  monto: CONFIG.montoAdquirir,
+  pagas: CONFIG.montoPagar,
+  nombre: CONFIG.nombre,
+  monedas: CONFIG.monedas,
+  pago: CONFIG.pago,
+  terminos: CONFIG.terminos
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const fmtNum = n => Number.isInteger(n)
+  ? n.toString()
+  : n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const fmtPagas = () => fmtNum(state.pagas);
+const fmtMonto = (m,a) => (a === 'USD' ? '$' : '') + fmtNum(m) + (a === 'USD' ? '' : ' ' + a);
+
+function renderState(){
+  const {de,a} = state.monedas;
+  if($('#v-tasa')) $('#v-tasa').textContent = fmtNum(state.tasa);
+  if($('#v-tasa2')) $('#v-tasa2').textContent = fmtNum(state.tasa);
+  if($('#v-monto')) $('#v-monto').textContent = fmtMonto(state.monto,a);
+  if($('#v-recibiras')) $('#v-recibiras').textContent = fmtMonto(state.monto,a);
+  if($('#v-liberar')) $('#v-liberar').textContent = fmtMonto(state.monto,a);
+  if($('#v-terminos')) $('#v-terminos').textContent = state.terminos;
+  $$('.cur-de').forEach(el => el.textContent = de);
+  $$('.cur-a').forEach(el => el.textContent = a);
+  $$('.v-pagas, .v-pagas-head').forEach(el => el.textContent = fmtPagas());
+  $$('.v-seller').forEach(el => el.textContent = state.nombre);
+  $('#chat-handle').textContent = CONFIG.chatUser;
+  $('#chat-handle-2').textContent = CONFIG.chatUser;
+
+  const w = state.pago.wallet;
+  const line1 = w.slice(0, 18);
+  const line2 = w.slice(18, 36) + '...';
+  $('#p-wallet').innerHTML = line1 + '<br>' + line2;
+}
+
+(function renderDate(){
+  const d = new Date();
+  const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  $('#pay-updated').textContent = `Actualizado: ${d.getDate()} ${months[d.getMonth()]}, 05:14`;
+})();
+
+function showScreen(id){
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  $('#bottom-bar').style.display = (id === 'screen-trade') ? 'flex' : 'none';
+}
+
+/* Modal 60 minutos */
+const modal = $('#modal');
+const modalCheck = $('#modal-check');
+const btnConfirm = $('#btn-confirm');
+
+function openModal(){
+  modalCheck.checked = false;
+  btnConfirm.disabled = true;
+  modal.classList.add('open');
+}
+function closeModal(){
+  modal.classList.remove('open');
+}
+
+$('#btn-apply').addEventListener('click', openModal);
+$('#btn-modal-x').addEventListener('click', closeModal);
+$('#btn-cancel').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+
+modalCheck.addEventListener('change', () => {
+  btnConfirm.disabled = !modalCheck.checked;
+});
+
+btnConfirm.addEventListener('click', () => {
+  if(btnConfirm.disabled) return;
+  closeModal();
+  resetTrade();
+  showScreen('screen-trade');
+  startTimer();
+});
+
+$('#btn-back-trade').addEventListener('click', () => { resetTrade(); showScreen('screen-offer'); });
+$('#btn-abort').addEventListener('click', () => { resetTrade(); showScreen('screen-offer'); });
+
+/* Temporizador de 60 minutos */
+let remaining = 59*60 + 40;
+let timerInt = null;
+
+function renderTimer(){
+  const m = Math.floor(remaining/60);
+  const s = remaining%60;
+  $('#trade-timer').textContent = `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function startTimer(){
+  if(timerInt) clearInterval(timerInt);
+  renderTimer();
+  $('#timeout-box').classList.add('hidden');
+  $('#timer-wrap').classList.remove('expired');
+
+  timerInt = setInterval(() => {
+    if(remaining > 0){
+      remaining--;
+      renderTimer();
+      if(remaining === 0){
+        clearInterval(timerInt);
+        timerInt = null;
+        $('#timeout-box').classList.remove('hidden');
+        $('#timer-wrap').classList.add('expired');
+        toast('El tiempo de la orden expiró');
+      }
+    }
+  }, 1000);
+}
+
+const txInput = $('#tx-id');
+const paidBtn = $('#btn-paid');
+const paidLabel = $('#paid-label');
+const fileInput = $('#tx-file');
+const attachBtn = $('#btn-attach');
+const attachLabel = $('#attach-label');
+let hasFile = false;
+
+function updatePaidButton(){
+  paidBtn.disabled = !(txInput.value.trim().length > 0 || hasFile);
+}
+
+function resetTrade(){
+  if(timerInt){ clearInterval(timerInt); timerInt = null; }
+  remaining = 59*60 + 40;
+  renderTimer();
+  $('#timeout-box').classList.add('hidden');
+  $('#timer-wrap').classList.remove('expired');
+
+  txInput.value = '';
+  hasFile = false;
+  attachBtn.classList.remove('has-file');
+  attachLabel.textContent = 'Adjuntar imagen o PDF (máx. 4 MB)';
+  paidBtn.disabled = true;
+  paidLabel.textContent = 'He pagado';
+  $('#step1').classList.add('active');
+  $('#step1').classList.remove('done');
+  $('#step2').classList.remove('active','done');
+  $('#step3').classList.remove('active');
+}
+
+txInput.addEventListener('input', updatePaidButton);
+
+/* Adjuntar comprobante (imagen o PDF máx 4MB) */
+attachBtn.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+  if(!file) return;
+  if(file.size > 4 * 1024 * 1024){
+    toast('El archivo supera los 4 MB');
+    fileInput.value = '';
+    return;
+  }
+  const okType = file.type.startsWith('image/') || file.type === 'application/pdf';
+  if(!okType){
+    toast('Solo imagen o PDF');
+    fileInput.value = '';
+    return;
+  }
+  hasFile = true;
+  attachBtn.classList.add('has-file');
+  attachLabel.textContent = file.name;
+  updatePaidButton();
+  toast('Comprobante adjuntado');
+  fileInput.value = '';
+});
+
+paidBtn.addEventListener('click', () => {
+  if(paidBtn.disabled) return;
+  paidBtn.disabled = true;
+  $('#step1').classList.remove('active');
+  $('#step1').classList.add('done');
+  $('#step2').classList.add('done');
+  $('#step3').classList.add('active');
+  paidLabel.textContent = 'Esperando liberación…';
+  toast('Pago marcado. Esperando liberación.');
+});
+
+/* Copiar Wallet */
+$$('.cp-btn').forEach(btn => btn.addEventListener('click', async () => {
+  const val = state.pago[btn.dataset.field];
+  try { await navigator.clipboard.writeText(val); } catch(_){}
+  flash(btn);
+  toast('Copiado: ' + val);
+}));
+
+function flash(el){ el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'),900); }
+
+/* Botón de Chat */
+$('#btn-chat').addEventListener('click', () => toast('Chat con ' + CONFIG.chatUser));
+
+/* Toast */
+let toastTO;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTO);
+  toastTO = setTimeout(() => t.classList.remove('show'),2000);
+}
+
+renderState();
+renderTimer();
+</script>
+</body>
+</html>
