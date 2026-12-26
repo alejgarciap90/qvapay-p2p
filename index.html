@@ -55,73 +55,15 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .offer-summary-card .summary-row .val .num-envias{font-size:inherit;font-weight:800;color:#fff}
 .offer-summary-card .summary-row .val .cur-envias{color:var(--muted);font-size:16px;font-weight:600;letter-spacing:-.1px}
 
-/* ================= TARJETA VENDEDOR (OFERTA) ================= */
-.seller-offer-card{
-  background:var(--card);
-  border-radius:20px;
-  padding:10px 16px;
-  margin-bottom:14px;
-  border:1px solid rgba(255,255,255,.07);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.seller-offer-left{
-  display:flex;
-  align-items:center;
-  gap:clamp(11px,3vw,15px);
-  min-width:0;
-  flex:1;
-}
-.seller-offer-card .avatar{
-  width:clamp(52px,14vw,64px);
-  height:clamp(52px,14vw,64px);
-  border-radius:50%;
-  position:relative;
-  background:#5c6382;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
+.seller-offer-card{background:var(--card);border-radius:20px;padding:10px 16px;margin-bottom:14px;border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.seller-offer-left{display:flex;align-items:center;gap:clamp(11px,3vw,15px);min-width:0;flex:1}
+.seller-offer-card .avatar{width:clamp(52px,14vw,64px);height:clamp(52px,14vw,64px);border-radius:50%;position:relative;background:#5c6382;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .seller-offer-card .avatar svg{width:55%;height:55%;color:#fff}
-.seller-offer-card .avatar::after{
-  width:clamp(12px,3.2vw,15px);
-  height:clamp(12px,3.2vw,15px);
-  right:0;
-  bottom:0;
-  border:2.5px solid var(--card);
-}
+.seller-offer-card .avatar::after{width:clamp(9px,2.5vw,11px);height:clamp(9px,2.5vw,11px);right:0;bottom:0;border:2px solid var(--card)}
 .seller-offer-info{flex:1;min-width:0;overflow:hidden}
-.seller-offer-info .seller-top{
-  display:flex;
-  align-items:center;
-  gap:clamp(6px,1.8vw,8px);
-  font-size:clamp(18px,4.6vw,22px);
-  font-weight:800;
-  letter-spacing:-.3px;
-  line-height:1.15;
-  margin-bottom:clamp(5px,1.6vw,8px);
-  color:#fff;
-  white-space:nowrap;
-}
-.seller-offer-info .seller-stats{
-  display:flex;
-  align-items:center;
-  gap:clamp(9px,2.7vw,13px);
-  font-size:clamp(12px,3.2vw,14.5px);
-  color:#a2a4bf;
-  font-weight:500;
-  line-height:1;
-  white-space:nowrap;
-}
-.seller-offer-info .seller-stats span{
-  display:inline-flex;
-  align-items:center;
-  gap:clamp(4px,1.2vw,6px);
-  white-space:nowrap;
-}
+.seller-offer-info .seller-top{display:flex;align-items:center;gap:clamp(6px,1.8vw,8px);font-size:clamp(18px,4.6vw,22px);font-weight:800;letter-spacing:-.3px;line-height:1.15;margin-bottom:clamp(5px,1.6vw,8px);color:#fff;white-space:nowrap}
+.seller-offer-info .seller-stats{display:flex;align-items:center;gap:clamp(9px,2.7vw,13px);font-size:clamp(12px,3.2vw,14.5px);color:#a2a4bf;font-weight:500;line-height:1;white-space:nowrap}
+.seller-offer-info .seller-stats span{display:inline-flex;align-items:center;gap:clamp(4px,1.2vw,6px);white-space:nowrap}
 .star-outline{color:#f0a02a;width:clamp(14px,3.6vw,17.5px);height:clamp(14px,3.6vw,17.5px);flex-shrink:0}
 .check-green{color:#30c48c;width:clamp(14px,3.6vw,17.5px);height:clamp(14px,3.6vw,17.5px);flex-shrink:0}
 .handshake-blue{color:#7b7ff2;width:clamp(14px,3.6vw,17.5px);height:clamp(14px,3.6vw,17.5px);flex-shrink:0}
@@ -130,48 +72,21 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .badge-verified{width:clamp(17px,4.4vw,21px);height:clamp(17px,4.4vw,21px);flex-shrink:0;display:inline-block}
 .badge-crown{width:clamp(19px,5vw,23px);height:clamp(19px,5vw,23px);flex-shrink:0;display:inline-block}
 
-/* Avatar genérico */
 .avatar{width:54px;height:54px;border-radius:50%;background:#5c6382;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
 .avatar svg{width:30px;height:30px;color:#fff}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;z-index:1}
-.avatar::after{content:"";position:absolute;right:0;bottom:1px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid var(--card);z-index:2}
+.avatar::after{content:"";position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:1.5px solid var(--card);z-index:2}
 
 .apply-bottom{margin-top:auto;padding:12px 2px 10px}
 .btn-apply-main{width:100%;height:58px;border-radius:14px;background:#625bff;border:none;color:#fff;font-size:17px;font-weight:800;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 6px 20px rgba(98,91,255,.35);transition:transform .08s}
 .btn-apply-main:active{transform:scale(.985)}
 .btn-apply-main svg{width:22px;height:22px}
 
-/* ================= VENDEDOR (pantalla 2) ================= */
 .seller{display:flex;align-items:center;gap:clamp(11px,3vw,15px)}
 .seller-info{flex:1;min-width:0;overflow:hidden}
-.seller-top{
-  display:flex;
-  align-items:center;
-  gap:clamp(6px,1.8vw,8px);
-  font-size:clamp(18px,4.6vw,22px);
-  font-weight:800;
-  letter-spacing:-.3px;
-  line-height:1.15;
-  margin-bottom:clamp(5px,1.6vw,8px);
-  color:#fff;
-  white-space:nowrap;
-}
-.seller-stats{
-  display:flex;
-  align-items:center;
-  gap:clamp(9px,2.7vw,13px);
-  font-size:clamp(12px,3.2vw,14.5px);
-  color:#a2a4bf;
-  font-weight:500;
-  line-height:1;
-  white-space:nowrap;
-}
-.seller-stats span{
-  display:inline-flex;
-  align-items:center;
-  gap:clamp(4px,1.2vw,6px);
-  white-space:nowrap;
-}
+.seller-top{display:flex;align-items:center;gap:clamp(6px,1.8vw,8px);font-size:clamp(18px,4.6vw,22px);font-weight:800;letter-spacing:-.3px;line-height:1.15;margin-bottom:clamp(5px,1.6vw,8px);color:#fff;white-space:nowrap}
+.seller-stats{display:flex;align-items:center;gap:clamp(9px,2.7vw,13px);font-size:clamp(12px,3.2vw,14.5px);color:#a2a4bf;font-weight:500;line-height:1;white-space:nowrap}
+.seller-stats span{display:inline-flex;align-items:center;gap:clamp(4px,1.2vw,6px);white-space:nowrap}
 
 .modal{position:fixed;inset:0;background:rgba(5,5,14,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:100;backdrop-filter:blur(3px)}
 .modal.open{display:flex}
@@ -258,31 +173,11 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .cp-btn svg{width:19px;height:19px}
 .cp-btn.flash{color:var(--green)}
 
-/* ================= TARJETA VENDEDOR (TRADE) ================= */
-.trade-seller{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:var(--card);
-  border-radius:20px;
-  padding:10px 16px;
-  margin-bottom:12px;
-  border:1px solid rgba(255,255,255,.07);
-}
+.trade-seller{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:20px;padding:10px 16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.07)}
 .trade-seller .seller{gap:clamp(11px,3vw,15px);flex:1;min-width:0}
-.trade-seller .avatar{
-  width:clamp(52px,14vw,64px);
-  height:clamp(52px,14vw,64px);
-}
+.trade-seller .avatar{width:clamp(52px,14vw,64px);height:clamp(52px,14vw,64px)}
 .trade-seller .avatar svg{width:55%;height:55%}
-.trade-seller .avatar::after{
-  width:clamp(12px,3.2vw,15px);
-  height:clamp(12px,3.2vw,15px);
-  right:0;
-  bottom:0;
-  border:2.5px solid var(--card);
-}
+.trade-seller .avatar::after{width:clamp(9px,2.5vw,11px);height:clamp(9px,2.5vw,11px);right:0;bottom:0;border:2px solid var(--card)}
 .trade-seller .seller-top{margin-bottom:clamp(5px,1.6vw,8px)}
 .trade-seller .badge-verified{width:clamp(17px,4.4vw,21px);height:clamp(17px,4.4vw,21px)}
 .trade-seller .badge-crown{width:clamp(19px,5vw,23px);height:clamp(19px,5vw,23px)}
@@ -290,261 +185,105 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .chat-fab svg{width:22px;height:22px}
 
 /* ================= PANTALLA CHAT ================= */
-#screen-chat{
-  padding:0;
-  background:#1d1f3a;
-  min-height:100vh;
-}
-.chat-topbar{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 14px;
-  background:#2b2d55;
-  border-bottom:1px solid rgba(255,255,255,.06);
-  flex-shrink:0;
-}
-.chat-back{
-  background:transparent;
-  border:none;
-  color:#fff;
-  width:36px;
-  height:36px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-}
+#screen-chat{padding:0;background:#1d1f3a;min-height:100vh}
+.chat-topbar{display:flex;align-items:center;gap:12px;padding:14px 14px;background:#2b2d55;border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.chat-back{background:transparent;border:none;color:#fff;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .chat-back svg{width:24px;height:24px}
-.chat-user{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex:1;
-  min-width:0;
-}
-.chat-avatar{
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  position:relative;
-  background:#5c6382;
-  overflow:hidden;
-  flex-shrink:0;
-}
-.chat-avatar img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  display:block;
-  z-index:1;
-}
-.chat-avatar svg{
-  position:absolute;inset:0;margin:auto;width:24px;height:24px;color:#fff;
-}
+.chat-user{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+
+.chat-avatar{width:44px;height:44px;border-radius:50%;position:relative;background:#5c6382;flex-shrink:0}
+.chat-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;z-index:1}
+.chat-avatar svg{position:absolute;inset:0;margin:auto;width:24px;height:24px;color:#fff}
+.chat-avatar::after{content:"";position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#22c55e;border:1.5px solid #2b2d55;z-index:3}
+
 .chat-user-meta{min-width:0}
-.chat-user-name{
-  font-size:18px;
-  font-weight:800;
-  color:#fff;
-  line-height:1.15;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.chat-user-handle{
-  font-size:14px;
-  color:#a7a9c4;
-  font-weight:500;
-  line-height:1.3;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.chat-more{
-  background:transparent;
-  border:none;
-  color:#c4c6df;
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-  font-size:22px;
-  letter-spacing:1px;
-}
+.chat-user-name{font-size:18px;font-weight:800;color:#fff;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-user-handle{font-size:14px;color:#a7a9c4;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-more{background:transparent;border:none;color:#c4c6df;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:22px;letter-spacing:1px}
 
-/* ===== TÉRMINOS DEL ANUNCIANTE EN EL CHAT ===== */
-.chat-terms-wrap{
-  padding:14px 14px 0;
-  flex-shrink:0;
-}
-.chat-terms-box{
-  background:#625bff;
-  color:#fff;
-  border-radius:14px;
-  padding:18px 20px;
-  text-align:center;
-  font-size:16.5px;
-  font-weight:700;
-  line-height:1.5;
-  letter-spacing:-.1px;
-  box-shadow:0 4px 16px rgba(98,91,255,.28);
-}
+.chat-terms-wrap{padding:14px 14px 0;flex-shrink:0}
+.chat-terms-box{background:#625bff;color:#fff;border-radius:14px;padding:18px 20px;text-align:center;font-size:16.5px;font-weight:700;line-height:1.5;letter-spacing:-.1px;box-shadow:0 4px 16px rgba(98,91,255,.28)}
 
+/* === BODY: mensajes alineados arriba; el estado vacío se centra solo === */
 .chat-body{
   flex:1;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
-  padding:24px 20px;
+  justify-content:flex-start;
+  padding:16px 14px 12px;
   overflow-y:auto;
+  gap:9px;
 }
 .chat-empty{
   width:100%;
   max-width:310px;
+  margin:auto;
   border:2px dashed #353760;
   border-radius:16px;
   padding:26px 18px;
   text-align:center;
   background:rgba(255,255,255,.012);
 }
-.chat-empty-icon{
-  width:44px;height:44px;
-  margin:0 auto 14px;
-  color:#9c9fbd;
-}
+.chat-empty-icon{width:44px;height:44px;margin:0 auto 14px;color:#9c9fbd}
 .chat-empty-icon svg{width:100%;height:100%}
-.chat-empty-title{
-  font-size:17px;
-  font-weight:800;
-  color:#fff;
-  margin-bottom:6px;
-}
-.chat-empty-desc{
-  font-size:14.5px;
-  color:#9c9fbd;
-  line-height:1.35;
-}
+.chat-empty-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:6px}
+.chat-empty-desc{font-size:14.5px;color:#9c9fbd;line-height:1.35}
 .chat-empty.hidden{display:none}
 
-.chat-messages{
-  width:100%;
-  display:none;
-  flex-direction:column;
-  gap:10px;
-  align-self:stretch;
-  justify-content:flex-start;
-}
+.chat-messages{width:100%;display:none;flex-direction:column;gap:9px;align-self:stretch;justify-content:flex-start}
 .chat-messages.active{display:flex}
+
+/* === BURBUJAS CON TIMESTAMP (estilo captura) === */
 .chat-msg{
-  max-width:80%;
-  padding:10px 14px;
-  border-radius:16px;
-  font-size:15px;
-  line-height:1.4;
+  max-width:82%;
+  padding:11px 14px 8px;
+  border-radius:18px;
+  font-size:16px;
+  line-height:1.38;
   word-break:break-word;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.chat-msg-text{color:inherit;font-weight:500}
+.chat-msg-time{
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.2px;
+  align-self:flex-end;
+  opacity:.6;
+  font-variant-numeric:tabular-nums;
 }
 .chat-msg.me{
   align-self:flex-end;
   background:#5b56e0;
   color:#fff;
-  border-bottom-right-radius:4px;
+  border-bottom-right-radius:6px;
 }
+.chat-msg.me .chat-msg-time{color:#fff;opacity:.72}
 .chat-msg.them{
   align-self:flex-start;
-  background:#2d2f52;
-  color:#e6e6f5;
-  border-bottom-left-radius:4px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.09);
+  color:#fff;
+  border-bottom-left-radius:6px;
 }
+.chat-msg.them .chat-msg-time{color:#c7c9e0;opacity:.55}
 
-.chat-footer{
-  padding:12px 12px 16px;
-  background:#17182e;
-  border-top:1px solid rgba(255,255,255,.05);
-  flex-shrink:0;
-}
-.chat-input-box{
-  background:#0f1020;
-  border:1.5px solid #3a3c6e;
-  border-radius:16px;
-  padding:12px 12px 10px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-.chat-textarea{
-  width:100%;
-  background:transparent;
-  border:none;
-  outline:none;
-  resize:none;
-  color:#fff;
-  font-size:16px;
-  font-family:inherit;
-  line-height:1.4;
-  min-height:24px;
-  max-height:100px;
-}
+.chat-footer{padding:12px 12px 16px;background:#17182e;border-top:1px solid rgba(255,255,255,.05);flex-shrink:0}
+.chat-input-box{background:#0f1020;border:1.5px solid #3a3c6e;border-radius:16px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:10px}
+.chat-textarea{width:100%;background:transparent;border:none;outline:none;resize:none;color:#fff;font-size:16px;font-family:inherit;line-height:1.4;min-height:24px;max-height:100px}
 .chat-textarea::placeholder{color:#8f91ad}
-.chat-toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.chat-tool-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
-.chat-clip{
-  background:transparent;
-  border:none;
-  color:#a5a7c4;
-  width:28px;height:28px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-}
+.chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-tool-left{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-clip{background:transparent;border:none;color:#a5a7c4;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .chat-clip svg{width:20px;height:20px}
-.chat-bot-badge{
-  width:26px;height:20px;
-  border-radius:10px;
-  background:#5b56e0;
-  display:inline-flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  position:relative;
-}
+.chat-bot-badge{width:26px;height:20px;border-radius:10px;background:#5b56e0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
 .chat-bot-badge svg{width:14px;height:14px;color:#fff}
-.chat-hint{
-  font-size:12.5px;
-  color:#8f91ad;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.chat-send{
-  width:38px;height:34px;
-  border-radius:9px;
-  background:#5b56e0;
-  border:none;
-  color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-  transition:.15s;
-}
-.chat-send:disabled{
-  background:#2b2c47;
-  color:#5f6180;
-  cursor:not-allowed;
-}
+.chat-hint{font-size:12.5px;color:#8f91ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-send{width:38px;height:34px;border-radius:9px;background:#5b56e0;border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:.15s}
+.chat-send:disabled{background:#3d3a86;color:#9c9ac9;cursor:not-allowed}
 .chat-send svg{width:18px;height:18px}
 
 @media (max-width:400px){
@@ -570,174 +309,91 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 <body>
 <div class="stage">
 
-  <!-- ================= PANTALLA 1: OFERTA ================= -->
+  <!-- PANTALLA 1: OFERTA -->
   <section class="screen active" id="screen-offer">
     <div class="appbar">
-      <button class="appbar-back" aria-label="Atrás">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
+      <button class="appbar-back" aria-label="Atrás"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="offer-head-center">
         <span class="coin-wrap">
-          <span class="coin-usdt">
-            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
-          </span>
-          <span class="coin-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-          </span>
+          <span class="coin-usdt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg></span>
+          <span class="coin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
         </span>
         <div class="offer-head-info">
-          <div class="top-amount">
-            <span class="v-pagas-head">100</span>
-            <span class="unit cur-de">USDT (BSC)</span>
-          </div>
-          <div class="top-sub">
-            <b>Compra</b> <span>• Abierta</span>
-          </div>
+          <div class="top-amount"><span class="v-pagas-head">100</span><span class="unit cur-de">USDT (BSC)</span></div>
+          <div class="top-sub"><b>Compra</b> <span>• Abierta</span></div>
         </div>
       </div>
-      <button class="top-action" aria-label="Compartir">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
-          <path d="M14 4h6v6"/>
-          <path d="M20 4 11 13"/>
-        </svg>
-      </button>
+      <button class="top-action" aria-label="Compartir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M14 4h6v6"/><path d="M20 4 11 13"/></svg></button>
     </div>
 
     <div class="offer-summary-card">
       <div class="summary-row">
         <span class="lbl">Envías</span>
-        <span class="val">
-          <span class="num-envias v-pagas">100</span>
-          <span class="coin-ic-sm">
-            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
-          </span>
+        <span class="val"><span class="num-envias v-pagas">100</span>
+          <span class="coin-ic-sm"><svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg></span>
           <span class="cur-envias cur-de">USDT (BSC)</span>
         </span>
       </div>
-      <div class="summary-row">
-        <span class="lbl">Recibirás</span>
-        <span class="val" id="v-monto">$100</span>
-      </div>
-      <div class="summary-row">
-        <span class="lbl">Tasa</span>
-        <span class="val" id="v-tasa">1</span>
-      </div>
+      <div class="summary-row"><span class="lbl">Recibirás</span><span class="val" id="v-monto">$100</span></div>
+      <div class="summary-row"><span class="lbl">Tasa</span><span class="val" id="v-tasa">1</span></div>
     </div>
 
-    <!-- Tarjeta Vendedor -->
     <div class="seller-offer-card">
       <div class="seller-offer-left">
         <div class="avatar">
           <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces"
-               alt="Manuel Garcia"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
+          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces" alt="Manuel Garcia" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
         </div>
         <div class="seller-offer-info">
           <div class="seller-top">
             <span class="v-seller">Manuel Garcia</span>
-            <svg class="badge-verified" viewBox="0 0 24 24" fill="none" stroke="#8a80f2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="m8.4 12.4 2.4 2.4 4.8-5.2"/>
-            </svg>
-            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/>
-              <path d="M5.5 20h13"/>
-            </svg>
+            <svg class="badge-verified" viewBox="0 0 24 24" fill="none" stroke="#8a80f2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg>
+            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/><path d="M5.5 20h13"/></svg>
           </div>
           <div class="seller-stats">
-            <span>
-              <svg class="star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-              4.9 (1147)
-            </span>
-            <span>
-              <svg class="check-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5"/>
-                <path d="m8.5 12.5 2.5 2.5 4.5-5"/>
-              </svg>
-              40.2%
-            </span>
-            <span>
-              <svg class="handshake-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
-                <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
-                <path d="m21 3 1 11h-2"/>
-                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-                <path d="M3 4h8"/>
-              </svg>
-              1700
-            </span>
+            <span><svg class="star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>4.9 (1147)</span>
+            <span><svg class="check-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>40.2%</span>
+            <span><svg class="handshake-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>1700</span>
           </div>
         </div>
       </div>
-      <button class="flag-btn" type="button" aria-label="Reportar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 22V4"/>
-          <path d="M4 4h12l-2 4 2 4H4"/>
-        </svg>
-      </button>
+      <button class="flag-btn" type="button" aria-label="Reportar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></button>
     </div>
 
     <div class="card">
-      <div class="terms-head">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
-        TÉRMINOS DEL ANUNCIANTE
-      </div>
+      <div class="terms-head"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>TÉRMINOS DEL ANUNCIANTE</div>
       <div class="terms-text" id="v-terminos">Confirme y marque como pagada la orden, al instante libero luego de la confirma</div>
     </div>
 
     <div class="apply-bottom">
       <button class="btn-apply-main" id="btn-apply" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
-          <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
-          <path d="m21 3 1 11h-2"/>
-          <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-          <path d="M3 4h8"/>
-        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
         Aplicar
       </button>
     </div>
   </section>
 
-  <!-- ================= PANTALLA 2: PAGO ================= -->
+  <!-- PANTALLA 2: PAGO -->
   <section class="screen" id="screen-trade">
     <div class="appbar">
-      <button class="appbar-back" id="btn-back-trade" aria-label="Atrás">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-      </button>
+      <button class="appbar-back" id="btn-back-trade" aria-label="Atrás"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="appbar-center">
         <div class="top-amount">
           <span class="coin-wrap">
-            <span class="coin-usdt">
-              <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
-            </span>
-            <span class="coin-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </span>
+            <span class="coin-usdt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg></span>
+            <span class="coin-badge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
           </span>
-          <span class="v-pagas-head">100</span>
-          <span class="unit cur-de">USDT (BSC)</span>
+          <span class="v-pagas-head">100</span><span class="unit cur-de">USDT (BSC)</span>
         </div>
         <div class="top-sub">
-          <b>Compra</b>
-          <span class="dot">•</span>
+          <b>Compra</b><span class="dot">•</span>
           <span class="timer-wrap" id="timer-wrap">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
             <span class="timer-top" id="trade-timer">60:00</span>
           </span>
         </div>
       </div>
-      <button class="top-action" aria-label="Compartir">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
-          <path d="M14 4h6v6"/>
-          <path d="M20 4 11 13"/>
-        </svg>
-      </button>
+      <button class="top-action" aria-label="Compartir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/><path d="M14 4h6v6"/><path d="M20 4 11 13"/></svg></button>
     </div>
 
     <div class="trade-card">
@@ -748,56 +404,29 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
       <div class="summary-row">
         <span class="lbl">Envías</span>
-        <span class="val">
-          <span class="num-envias v-pagas">100</span>
-          <span class="coin-ic-sm">
-            <svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg>
-          </span>
+        <span class="val"><span class="num-envias v-pagas">100</span>
+          <span class="coin-ic-sm"><svg viewBox="0 0 32 32"><path fill="#fff" d="M18.1 13.9V11h5.9V7.2H8v3.8h5.9v2.9c-4.8.3-8.4 1.2-8.4 2.3 0 1.1 3.6 2 8.4 2.3v8.1h4.2v-8.1c4.8-.3 8.4-1.2 8.4-2.3 0-1.1-3.6-2-8.4-2.3zm0 3.8v-.1c-.2 0-.9.1-1.8.1-.9 0-1.6-.1-1.8-.1v.1c-3.8-.2-6.6-.8-6.6-1.6 0-.8 2.8-1.4 6.6-1.6v2.6c.2 0 .9.1 1.8.1.9 0 1.6-.1 1.8-.1v-2.6c3.8.2 6.6.8 6.6 1.6 0 .8-2.8 1.4-6.6 1.6z"/></svg></span>
           <span class="cur-envias cur-de">USDT (BSC)</span>
         </span>
       </div>
-      <div class="summary-row">
-        <span class="lbl">Recibirás</span>
-        <span class="val" id="v-recibiras">$100</span>
-      </div>
-      <div class="summary-row">
-        <span class="lbl">Tasa</span>
-        <span class="val" id="v-tasa2">1</span>
-      </div>
+      <div class="summary-row"><span class="lbl">Recibirás</span><span class="val" id="v-recibiras">$100</span></div>
+      <div class="summary-row"><span class="lbl">Tasa</span><span class="val" id="v-tasa2">1</span></div>
 
       <div class="summary-divider"></div>
 
       <div class="step-item active" id="step1">
-        <div class="step-rail">
-          <div class="step-num">1</div>
-          <div class="step-line"></div>
-        </div>
+        <div class="step-rail"><div class="step-num">1</div><div class="step-line"></div></div>
         <div class="step-body">
           <div class="step-title">Realiza el pago</div>
-          <div class="step-desc">
-            Envía <b><span class="v-pagas">100</span> <span class="cur-de">USDT (BSC)</span></b> a <b id="chat-handle">@manuelgferia436</b> con los datos de pago de la oferta.
-          </div>
-
+          <div class="step-desc">Envía <b><span class="v-pagas">100</span> <span class="cur-de">USDT (BSC)</span></b> a <b id="chat-handle">@manuelgferia436</b> con los datos de pago de la oferta.</div>
           <div class="tx-label">ID de la transferencia</div>
-          <div class="tx-input-wrap" id="tx-input-wrap">
-            <input class="tx-input" id="tx-id" placeholder="ID de la transferencia">
-          </div>
-
-          <div class="helper-text">
-            Escribe el ID del pago o adjunta un comprobante para habilitar «He pagado».
-          </div>
-
+          <div class="tx-input-wrap" id="tx-input-wrap"><input class="tx-input" id="tx-id" placeholder="ID de la transferencia"></div>
+          <div class="helper-text">Escribe el ID del pago o adjunta un comprobante para habilitar «He pagado».</div>
           <div class="comprobantes-box">
             <div class="comprobantes-title">Comprobantes</div>
-            <div class="comprobantes-desc">
-              Si no tienes número de operación, con un comprobante basta para marcar el pago. Solo lo ven la otra parte y soporte.
-            </div>
+            <div class="comprobantes-desc">Si no tienes número de operación, con un comprobante basta para marcar el pago. Solo lo ven la otra parte y soporte.</div>
             <button class="upload-btn" id="btn-attach" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 5 14.9"/>
-                <path d="M12 12v9"/>
-                <path d="m8.5 15.5 3.5-3.5 3.5 3.5"/>
-              </svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.5A4.5 4.5 0 0 0 17.5 8h-1.3A7 7 0 1 0 5 14.9"/><path d="M12 12v9"/><path d="m8.5 15.5 3.5-3.5 3.5 3.5"/></svg>
               <span id="attach-label">Adjuntar imagen o PDF (máx. 4 MB)</span>
             </button>
           </div>
@@ -805,10 +434,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
       </div>
 
       <div class="step-item" id="step2">
-        <div class="step-rail">
-          <div class="step-num">2</div>
-          <div class="step-line"></div>
-        </div>
+        <div class="step-rail"><div class="step-num">2</div><div class="step-line"></div></div>
         <div class="step-body">
           <div class="step-title">Avisa que pagaste</div>
           <div class="step-desc">Cuando la transferencia esté hecha, toca «He pagado».</div>
@@ -816,46 +442,24 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
       </div>
 
       <div class="step-item" id="step3">
-        <div class="step-rail">
-          <div class="step-num">3</div>
-        </div>
+        <div class="step-rail"><div class="step-num">3</div></div>
         <div class="step-body">
           <div class="step-title">Liberación del saldo</div>
-          <div class="step-desc">
-            Cuando <b id="chat-handle-2">@manuelgferia436</b> reciba el pago, liberará <b id="v-liberar">$100</b> a tu saldo.
-          </div>
+          <div class="step-desc">Cuando <b id="chat-handle-2">@manuelgferia436</b> reciba el pago, liberará <b id="v-liberar">$100</b> a tu saldo.</div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="pay-header">
-        <div class="pay-header-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="5" width="20" height="14" rx="3"/>
-            <path d="M16 12h4M2 10h20"/>
-          </svg>
-          <span>DATOS DE PAGO</span>
-        </div>
+        <div class="pay-header-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4M2 10h20"/></svg><span>DATOS DE PAGO</span></div>
         <div class="pay-updated" id="pay-updated">Actualizado</div>
       </div>
-
       <div class="pay-row">
-        <div class="pay-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2.5"/>
-            <path d="M3 10h18"/>
-          </svg>
-          <span>Wallet</span>
-        </div>
+        <div class="pay-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg><span>Wallet</span></div>
         <div class="pay-right">
           <span class="pay-wallet" id="p-wallet">0xe801A98e48650610c8D6D75c9d0552233...</span>
-          <button class="cp-btn" data-field="wallet" type="button" aria-label="Copiar wallet">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="8" width="12" height="12" rx="2"/>
-              <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
-            </svg>
-          </button>
+          <button class="cp-btn" data-field="wallet" type="button" aria-label="Copiar wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
         </div>
       </div>
     </div>
@@ -864,67 +468,33 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
       <div class="seller">
         <div class="avatar">
           <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces"
-               alt="Manuel Garcia"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
+          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces" alt="Manuel Garcia" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
         </div>
         <div class="seller-info">
           <div class="seller-top">
             <span class="v-seller">Manuel Garcia</span>
-            <svg class="badge-verified" viewBox="0 0 24 24" fill="none" stroke="#8a80f2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="m8.4 12.4 2.4 2.4 4.8-5.2"/>
-            </svg>
-            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/>
-              <path d="M5.5 20h13"/>
-            </svg>
+            <svg class="badge-verified" viewBox="0 0 24 24" fill="none" stroke="#8a80f2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.4 2.4 2.4 4.8-5.2"/></svg>
+            <svg class="badge-crown" viewBox="0 0 24 24" fill="none" stroke="#e8b93b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5 3 7.5l5.5 4L12 5l3.5 6.5L21 7.5l-1 9H4z"/><path d="M5.5 20h13"/></svg>
           </div>
           <div class="seller-stats">
-            <span>
-              <svg class="star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-              </svg>
-              4.9 (1147)
-            </span>
-            <span>
-              <svg class="check-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5"/>
-                <path d="m8.5 12.5 2.5 2.5 4.5-5"/>
-              </svg>
-              40.2%
-            </span>
-            <span>
-              <svg class="handshake-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m11 17 2 2a1 1 0 1 0 3-3"/>
-                <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/>
-                <path d="m21 3 1 11h-2"/>
-                <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/>
-                <path d="M3 4h8"/>
-              </svg>
-              1700
-            </span>
+            <span><svg class="star-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>4.9 (1147)</span>
+            <span><svg class="check-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>40.2%</span>
+            <span><svg class="handshake-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>1700</span>
           </div>
         </div>
       </div>
-      <button class="chat-fab" id="btn-chat" type="button" aria-label="Abrir chat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </button>
+      <button class="chat-fab" id="btn-chat" type="button" aria-label="Abrir chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
     </div>
   </section>
 
-  <!-- ================= PANTALLA 3: CHAT ================= -->
+  <!-- PANTALLA 3: CHAT -->
   <section class="screen" id="screen-chat">
     <div class="chat-topbar">
-      <button class="chat-back" id="btn-back-chat" type="button" aria-label="Volver">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      </button>
+      <button class="chat-back" id="btn-back-chat" type="button" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
       <div class="chat-user">
         <div class="chat-avatar">
           <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces"
-               alt="Manuel Garcia"
-               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
+          <img src="https://images.unsplash.com/photo-1615109398623-88346a601842?w=240&h=240&fit=crop&crop=faces" alt="Manuel Garcia" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=240&h=240&fit=crop&crop=faces';}else{this.style.display='none';}">
         </div>
         <div class="chat-user-meta">
           <div class="chat-user-name v-seller">Manuel Garcia</div>
@@ -934,7 +504,6 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
       <button class="chat-more" type="button" aria-label="Más opciones">•••</button>
     </div>
 
-    <!-- Términos del anunciante destacados arriba del chat -->
     <div class="chat-terms-wrap">
       <div class="chat-terms-box v-terminos-chat" id="chat-terms">Confirme y marque como pagada la orden, al instante libero luego de la confirma</div>
     </div>
@@ -942,10 +511,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
     <div class="chat-body" id="chat-body">
       <div class="chat-empty" id="chat-empty">
         <div class="chat-empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            <path d="M8.5 10.5h7M8.5 14h5"/>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h7M8.5 14h5"/></svg>
         </div>
         <div class="chat-empty-title">No hay mensajes aún</div>
         <div class="chat-empty-desc">Inicia la conversación con tu contraparte</div>
@@ -958,23 +524,11 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
         <textarea class="chat-textarea" id="chat-input" rows="1" placeholder="Escribe tu mensaje aquí..."></textarea>
         <div class="chat-toolbar">
           <div class="chat-tool-left">
-            <button class="chat-clip" type="button" aria-label="Adjuntar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-              </svg>
-            </button>
-            <span class="chat-bot-badge">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="4" y="8" width="16" height="12" rx="4"/>
-                <path d="M9 14h.01M15 14h.01"/>
-                <path d="M12 8V4"/>
-              </svg>
-            </span>
+            <button class="chat-clip" type="button" aria-label="Adjuntar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+            <span class="chat-bot-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M9 14h.01M15 14h.01"/><path d="M12 8V4"/></svg></span>
             <span class="chat-hint">Presiona Enter para enviar</span>
           </div>
-          <button class="chat-send" id="btn-send-chat" type="button" disabled aria-label="Enviar">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.01 6.53L15 12 3.39 13.87z"/></svg>
-          </button>
+          <button class="chat-send" id="btn-send-chat" type="button" disabled aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6l-.01 6.53L15 12 3.39 13.87z"/></svg></button>
         </div>
       </div>
     </div>
@@ -983,13 +537,8 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
 <div class="bottom-bar" id="bottom-bar" style="display:none">
   <div class="bottom-bar-inner">
-    <button class="btn-x" id="btn-abort" type="button" aria-label="Cancelar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-    </button>
-    <button class="btn-paid" id="btn-paid" disabled type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      <span id="paid-label">He pagado</span>
-    </button>
+    <button class="btn-x" id="btn-abort" type="button" aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="btn-paid" id="btn-paid" disabled type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="paid-label">He pagado</span></button>
   </div>
 </div>
 
@@ -997,42 +546,23 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
   <div class="modal-card">
     <div class="modal-head">
       <div class="modal-head-left">
-        <div class="modal-clock">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="13" r="8"/>
-            <path d="M12 9v4l2.5 1.5"/>
-            <path d="M5 3 2 6M22 6l-3-3"/>
-            <path d="M9 2h6"/>
-          </svg>
-        </div>
+        <div class="modal-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6M22 6l-3-3"/><path d="M9 2h6"/></svg></div>
         <div class="modal-title">Tiempo límite de 60<br>minutos</div>
       </div>
-      <button class="modal-close" id="btn-modal-x" type="button" aria-label="Cerrar">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
+      <button class="modal-close" id="btn-modal-x" type="button" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-
-    <div class="modal-alert">
-      Al aplicar a esta oferta de venta, te comprometes a completar el pago en un plazo máximo de <b>60 minutos</b>. Si no realizas el pago o no te comunicas con el vendedor en ese tiempo, serás expulsado automáticamente de la oferta.
-    </div>
-
+    <div class="modal-alert">Al aplicar a esta oferta de venta, te comprometes a completar el pago en un plazo máximo de <b>60 minutos</b>. Si no realizas el pago o no te comunicas con el vendedor en ese tiempo, serás expulsado automáticamente de la oferta.</div>
     <ul class="modal-list">
       <li>Realiza el pago lo antes posible después de aplicar.</li>
       <li>Comunícate con el vendedor a través del chat.</li>
       <li>Ingresa el ID de confirmación de tu pago.</li>
       <li>Si no completas estos pasos, perderás tu lugar en la oferta.</li>
     </ul>
-
     <label class="modal-check-row" for="modal-check">
       <input type="checkbox" class="modal-check-input" id="modal-check">
-      <span class="modal-check-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-      </span>
-      <span class="modal-check-text">
-        Entiendo que tengo 60 minutos para completar esta operación o seré expulsado de la oferta.
-      </span>
+      <span class="modal-check-box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span class="modal-check-text">Entiendo que tengo 60 minutos para completar esta operación o seré expulsado de la oferta.</span>
     </label>
-
     <div class="modal-footer">
       <button class="modal-btn-cancel" id="btn-cancel" type="button">Cancelar</button>
       <button class="modal-btn-apply" id="btn-confirm" type="button" disabled>Aplicar</button>
@@ -1052,9 +582,7 @@ const CONFIG = {
   chatUser: '@manuelgferia436',
   terminos: 'Confirme y marque como pagada la orden, al instante libero luego de la confirma',
   tiempoLimiteSeg: 60 * 60,
-  pago: {
-    wallet: '0xe801A98e48650610c8D6D75c9d0552233'
-  }
+  pago: { wallet: '0xe801A98e48650610c8D6D75c9d0552233' }
 };
 
 const state = {
@@ -1094,9 +622,7 @@ function renderState(){
   $('#chat-handle').textContent = state.chatUser;
   $('#chat-handle-2').textContent = state.chatUser;
   const w = state.pago.wallet;
-  const line1 = w.slice(0, 18);
-  const line2 = w.slice(18, 36) + '...';
-  $('#p-wallet').innerHTML = line1 + '<br>' + line2;
+  $('#p-wallet').innerHTML = w.slice(0,18) + '<br>' + w.slice(18,36) + '...';
 }
 
 (function renderDate(){
@@ -1245,7 +771,6 @@ $('#btn-chat').addEventListener('click', () => {
   showScreen('screen-chat');
   setTimeout(() => chatInput.focus(), 80);
 });
-
 $('#btn-back-chat').addEventListener('click', () => {
   showScreen('screen-trade');
 });
@@ -1257,33 +782,46 @@ function autoResizeChatInput(){
 }
 chatInput.addEventListener('input', autoResizeChatInput);
 
-function sendChatMessage(){
-  const text = chatInput.value.trim();
-  if(!text) return;
+function nowTime(){
+  const d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
 
+function appendMessage(text, side){
   chatEmpty.classList.add('hidden');
   chatMessages.classList.add('active');
 
   const bubble = document.createElement('div');
-  bubble.className = 'chat-msg me';
-  bubble.textContent = text;
+  bubble.className = 'chat-msg ' + (side === 'me' ? 'me' : 'them');
+
+  const txt = document.createElement('span');
+  txt.className = 'chat-msg-text';
+  txt.textContent = text;
+
+  const time = document.createElement('span');
+  time.className = 'chat-msg-time';
+  time.textContent = nowTime();
+
+  bubble.appendChild(txt);
+  bubble.appendChild(time);
   chatMessages.appendChild(bubble);
 
-  chatInput.value = '';
-  autoResizeChatInput();
   chatBody.scrollTop = chatBody.scrollHeight;
-  chatInput.focus();
 }
 
+function sendChatMessage(){
+  const text = chatInput.value.trim();
+  if(!text) return;
+  appendMessage(text, 'me');
+  chatInput.value = '';
+  autoResizeChatInput();
+  chatInput.focus();
+}
 btnSendChat.addEventListener('click', sendChatMessage);
 chatInput.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && !e.shiftKey){
-    e.preventDefault();
-    sendChatMessage();
-  }
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendChatMessage(); }
 });
 
-/* Toast */
 let toastTO;
 function toast(msg){
   const t = $('#toast');
