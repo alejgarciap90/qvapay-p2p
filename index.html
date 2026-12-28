@@ -82,7 +82,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .btn-apply-main:active{transform:scale(.985)}
 .btn-apply-main svg{width:22px;height:22px}
 
-.seller{display:flex;align-items:center;gap:clamp(11px,3vw,15px)}
+.seller{display:flex;align-items:center;gap:clamp(11px,3vw,15px);flex:1;min-width:0}
 .seller-info{flex:1;min-width:0;overflow:hidden}
 .seller-top{display:flex;align-items:center;gap:clamp(6px,1.8vw,8px);font-size:clamp(18px,4.6vw,22px);font-weight:800;letter-spacing:-.3px;line-height:1.15;margin-bottom:clamp(5px,1.6vw,8px);color:#fff;white-space:nowrap}
 .seller-stats{display:flex;align-items:center;gap:clamp(9px,2.7vw,13px);font-size:clamp(12px,3.2vw,14.5px);color:#a2a4bf;font-weight:500;line-height:1;white-space:nowrap}
@@ -161,19 +161,29 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
 .pay-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
 .pay-header-left{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.4px}
-.pay-header-left svg{width:18px;height:18px}
+.pay-header-left svg{width:20px;height:20px;flex-shrink:0}
 .pay-updated{color:var(--muted-2);font-size:13.5px;font-weight:500;white-space:nowrap}
 .pay-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pay-left{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:16.5px;font-weight:500;flex-shrink:0}
-.pay-left svg{width:20px;height:20px}
+.pay-left svg{width:21px;height:21px;flex-shrink:0}
 .pay-right{display:flex;align-items:center;gap:10px;min-width:0}
 .pay-wallet{font-size:17px;font-weight:800;color:#fff;text-align:right;line-height:1.32;max-width:215px;word-break:break-all}
-.cp-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.cp-btn{background:transparent;border:none;color:var(--muted);cursor:pointer;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
 .cp-btn:active{background:rgba(255,255,255,.08)}
-.cp-btn svg{width:19px;height:19px}
+.cp-btn svg{width:20px;height:20px}
 .cp-btn.flash{color:var(--green)}
 
-.trade-seller{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:20px;padding:10px 16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.07)}
+.trade-seller{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--card);
+  border-radius:20px;
+  padding:12px 16px;
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.07);
+}
 .trade-seller .seller{gap:clamp(11px,3vw,15px);flex:1;min-width:0}
 .trade-seller .avatar{width:clamp(52px,14vw,64px);height:clamp(52px,14vw,64px)}
 .trade-seller .avatar svg{width:55%;height:55%}
@@ -181,8 +191,27 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .trade-seller .seller-top{margin-bottom:clamp(5px,1.6vw,8px)}
 .trade-seller .badge-verified{width:clamp(17px,4.4vw,21px);height:clamp(17px,4.4vw,21px)}
 .trade-seller .badge-crown{width:clamp(19px,5vw,23px);height:clamp(19px,5vw,23px)}
-.chat-fab{width:48px;height:48px;border-radius:14px;background:var(--purple);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(91,86,224,.45)}
-.chat-fab svg{width:22px;height:22px}
+
+.chat-fab{
+  position:fixed;
+  right:14px;
+  bottom:96px;
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  background:#625bff;
+  border:none;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:60;
+  box-shadow:0 6px 18px rgba(98,91,255,.45);
+  transition:transform .08s;
+}
+.chat-fab:active{transform:scale(.95)}
+.chat-fab svg{width:27px;height:27px}
 
 /* ================= PANTALLA CHAT ================= */
 #screen-chat{padding:0;background:#1d1f3a;min-height:100vh}
@@ -202,29 +231,23 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .chat-more{background:transparent;border:none;color:#c4c6df;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:22px;letter-spacing:1px}
 
 .chat-terms-wrap{padding:14px 14px 0;flex-shrink:0}
-.chat-terms-box{background:#625bff;color:#fff;border-radius:14px;padding:18px 20px;text-align:center;font-size:16.5px;font-weight:700;line-height:1.5;letter-spacing:-.1px;box-shadow:0 4px 16px rgba(98,91,255,.28)}
-
-/* === BODY: mensajes alineados arriba; el estado vacío se centra solo === */
-.chat-body{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-start;
-  padding:16px 14px 12px;
-  overflow-y:auto;
-  gap:9px;
-}
-.chat-empty{
-  width:100%;
-  max-width:310px;
-  margin:auto;
-  border:2px dashed #353760;
+.chat-terms-box{
+  background:#382c2a;
+  border:1px solid rgba(205,135,80,.5);
   border-radius:16px;
-  padding:26px 18px;
-  text-align:center;
-  background:rgba(255,255,255,.012);
+  padding:16px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
 }
+.chat-terms-icon{width:22px;height:22px;flex-shrink:0;color:#f0a55c;margin-top:2px}
+.chat-terms-icon svg{width:100%;height:100%}
+.chat-terms-content{flex:1;min-width:0}
+.chat-terms-title{font-size:16px;font-weight:800;color:#f2a960;line-height:1.25;margin-bottom:4px;letter-spacing:-.1px}
+.chat-terms-text{font-size:15.5px;font-weight:500;color:#dc9a5e;line-height:1.42;letter-spacing:-.1px}
+
+.chat-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 14px 12px;overflow-y:auto;gap:9px}
+.chat-empty{width:100%;max-width:310px;margin:auto;border:2px dashed #353760;border-radius:16px;padding:26px 18px;text-align:center;background:rgba(255,255,255,.012)}
 .chat-empty-icon{width:44px;height:44px;margin:0 auto 14px;color:#9c9fbd}
 .chat-empty-icon svg{width:100%;height:100%}
 .chat-empty-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:6px}
@@ -234,41 +257,12 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 .chat-messages{width:100%;display:none;flex-direction:column;gap:9px;align-self:stretch;justify-content:flex-start}
 .chat-messages.active{display:flex}
 
-/* === BURBUJAS CON TIMESTAMP (estilo captura) === */
-.chat-msg{
-  max-width:82%;
-  padding:11px 14px 8px;
-  border-radius:18px;
-  font-size:16px;
-  line-height:1.38;
-  word-break:break-word;
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
+.chat-msg{max-width:82%;padding:11px 14px 8px;border-radius:18px;font-size:16px;line-height:1.38;word-break:break-word;display:flex;flex-direction:column;gap:5px}
 .chat-msg-text{color:inherit;font-weight:500}
-.chat-msg-time{
-  font-size:11.5px;
-  font-weight:500;
-  letter-spacing:.2px;
-  align-self:flex-end;
-  opacity:.6;
-  font-variant-numeric:tabular-nums;
-}
-.chat-msg.me{
-  align-self:flex-end;
-  background:#5b56e0;
-  color:#fff;
-  border-bottom-right-radius:6px;
-}
+.chat-msg-time{font-size:11.5px;font-weight:500;letter-spacing:.2px;align-self:flex-end;opacity:.6;font-variant-numeric:tabular-nums}
+.chat-msg.me{align-self:flex-end;background:#5b56e0;color:#fff;border-bottom-right-radius:6px}
 .chat-msg.me .chat-msg-time{color:#fff;opacity:.72}
-.chat-msg.them{
-  align-self:flex-start;
-  background:rgba(255,255,255,.03);
-  border:1px solid rgba(255,255,255,.09);
-  color:#fff;
-  border-bottom-left-radius:6px;
-}
+.chat-msg.them{align-self:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);color:#fff;border-bottom-left-radius:6px}
 .chat-msg.them .chat-msg-time{color:#c7c9e0;opacity:.55}
 
 .chat-footer{padding:12px 12px 16px;background:#17182e;border-top:1px solid rgba(255,255,255,.05);flex-shrink:0}
@@ -294,15 +288,35 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
   .star-outline,.check-green,.handshake-blue{width:13px;height:13px}
 }
 
-.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--bg) 70%,rgba(13,14,30,0));padding:14px 12px 20px;display:flex;justify-content:center;z-index:50}
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#111326;
+  padding:10px 12px 16px;
+  display:flex;justify-content:center;z-index:50;
+  border-top:1px solid rgba(255,255,255,.05);
+}
 .bottom-bar-inner{width:100%;max-width:456px;display:flex;gap:10px;align-items:center}
-.btn-x{width:56px;height:56px;border-radius:14px;background:#e03e57;border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 4px 14px rgba(224,62,87,.35)}
-.btn-x svg{width:22px;height:22px}
-.btn-paid{flex:1;height:56px;border-radius:14px;border:none;background:var(--disabled);color:var(--muted-2);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:not-allowed;transition:.2s}
-.btn-paid:not(:disabled){background:var(--purple);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(91,86,224,.35)}
-.btn-paid svg{width:19px;height:19px}
+.btn-x{
+  width:56px;height:56px;border-radius:14px;background:#e04457;
+  border:none;color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+}
+.btn-x svg{width:24px;height:24px}
+.btn-paid{
+  flex:1;height:56px;border-radius:14px;border:none;
+  background:#418d68;color:#0f1e17;font-size:19px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;transition:.2s;
+}
+.btn-paid:disabled{
+  background:#418d68;color:#0f1e17;opacity:.55;cursor:not-allowed;
+}
+.btn-paid:not(:disabled){
+  opacity:1;box-shadow:0 6px 20px rgba(65,141,104,.35);
+}
+.btn-paid svg{width:22px;height:22px;color:#0f1e17}
 
-#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(16px);background:#25264a;border:1px solid var(--border);color:var(--text);padding:11px 20px;border-radius:24px;font-size:13px;font-weight:600;opacity:0;transition:.22s;pointer-events:none;z-index:200;white-space:nowrap}
+#toast{position:fixed;bottom:170px;left:50%;transform:translateX(-50%) translateY(16px);background:#25264a;border:1px solid var(--border);color:var(--text);padding:11px 20px;border-radius:24px;font-size:13px;font-weight:600;opacity:0;transition:.22s;pointer-events:none;z-index:200;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -362,7 +376,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
     <div class="card">
       <div class="terms-head"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>TÉRMINOS DEL ANUNCIANTE</div>
-      <div class="terms-text" id="v-terminos">Confirme y marque como pagada la orden, al instante libero luego de la confirma</div>
+      <div class="terms-text" id="v-terminos">Para otra cantidad contactar al 51688166. Libero rápido luego de su confirmación.</div>
     </div>
 
     <div class="apply-bottom">
@@ -452,14 +466,34 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
     <div class="card">
       <div class="pay-header">
-        <div class="pay-header-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4M2 10h20"/></svg><span>DATOS DE PAGO</span></div>
+        <div class="pay-header-left">
+          <!-- ICONO DATOS DE PAGO: cartera con billete/tarjeta asomando arriba izquierda -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/>
+            <path d="M18.5 7.5 7 5.2a1.8 1.8 0 0 0-2.1 1.3L4.5 7.5"/>
+          </svg>
+          <span>DATOS DE PAGO</span>
+        </div>
         <div class="pay-updated" id="pay-updated">Actualizado</div>
       </div>
       <div class="pay-row">
-        <div class="pay-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg><span>Wallet</span></div>
+        <div class="pay-left">
+          <!-- ICONO WALLET: cartera con solapa superior redondeada -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="7" width="16" height="13" rx="2.5"/>
+            <path d="M7 7V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>Wallet</span>
+        </div>
         <div class="pay-right">
-          <span class="pay-wallet" id="p-wallet">0xe801A98e48650610c8D6D75c9d0552233...</span>
-          <button class="cp-btn" data-field="wallet" type="button" aria-label="Copiar wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+          <span class="pay-wallet" id="p-wallet">0xb6011f4c7c7f72a7d<br>aa26ecc196dfcb4842...</span>
+          <button class="cp-btn" data-field="wallet" type="button" aria-label="Copiar wallet">
+            <!-- ICONO COPIAR: portapapeles con pinza superior -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="4" width="8" height="4" rx="1.4"/>
+              <path d="M16 4h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -483,8 +517,15 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
           </div>
         </div>
       </div>
-      <button class="chat-fab" id="btn-chat" type="button" aria-label="Abrir chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
     </div>
+
+    <!-- BOTÓN CHAT FLOTANTE: burbuja con 2 líneas -->
+    <button class="chat-fab" id="btn-chat" type="button" aria-label="Abrir chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        <path d="M8.5 10.5h7M8.5 14h4.5"/>
+      </svg>
+    </button>
   </section>
 
   <!-- PANTALLA 3: CHAT -->
@@ -505,13 +546,24 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
     </div>
 
     <div class="chat-terms-wrap">
-      <div class="chat-terms-box v-terminos-chat" id="chat-terms">Confirme y marque como pagada la orden, al instante libero luego de la confirma</div>
+      <div class="chat-terms-box">
+        <div class="chat-terms-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M12 12v8"/>
+          </svg>
+        </div>
+        <div class="chat-terms-content">
+          <div class="chat-terms-title v-seller">Manuel Garcia</div>
+          <div class="chat-terms-text v-terminos-chat" id="chat-terms">Para otra cantidad contactar al 51688166. Libero rápido luego de su confirmación.</div>
+        </div>
+      </div>
     </div>
 
     <div class="chat-body" id="chat-body">
       <div class="chat-empty" id="chat-empty">
         <div class="chat-empty-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h7M8.5 14h5"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg>
         </div>
         <div class="chat-empty-title">No hay mensajes aún</div>
         <div class="chat-empty-desc">Inicia la conversación con tu contraparte</div>
@@ -537,8 +589,16 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background
 
 <div class="bottom-bar" id="bottom-bar" style="display:none">
   <div class="bottom-bar-inner">
-    <button class="btn-x" id="btn-abort" type="button" aria-label="Cancelar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <button class="btn-paid" id="btn-paid" disabled type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span id="paid-label">He pagado</span></button>
+    <button class="btn-x" id="btn-abort" type="button" aria-label="Cancelar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="btn-paid" id="btn-paid" disabled type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8.5 12.5 2.5 2.5 4.5-5"/>
+      </svg>
+      <span id="paid-label">He pagado</span>
+    </button>
   </div>
 </div>
 
@@ -580,9 +640,9 @@ const CONFIG = {
   monedas: { de: 'USDT (BSC)', a: 'USD' },
   nombre: 'Manuel Garcia',
   chatUser: '@manuelgferia436',
-  terminos: 'Confirme y marque como pagada la orden, al instante libero luego de la confirma',
+  terminos: 'Para otra cantidad contactar al 51688166. Libero rápido luego de su confirmación.',
   tiempoLimiteSeg: 60 * 60,
-  pago: { wallet: '0xe801A98e48650610c8D6D75c9d0552233' }
+  pago: { wallet: '0xb6011f4c7c7f72a7daa26ecc196dfcb4842fa45b' }
 };
 
 const state = {
